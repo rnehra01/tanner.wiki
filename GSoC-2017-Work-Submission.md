@@ -27,4 +27,39 @@ It involves building a UI for tanner so that data captured by the honeypot can b
 2. Page showing stats of a particular snare
 3. Page showing list of session affiliated to a snare with custom filters
 4. Page showing detailed info about a session
-Jinja template along with aiohttp server is used for development. 
+Jinja template along with aiohttp server is used for development.
+
+## PHP Code Injection Emulator
+It emulates PHP code injection vuln. Usually, this type of vuln is found where user input is directly passed to functions like `eval`, `assert`. To mimic the functionality, user input is converted to the following code `<?php eval('$a = user_input'); ?>` and then passed to [phpox](https://github.com/mushorg/phpox) to get php code emulation results. [PR#183](https://github.com/mushorg/tanner/pull/183)
+
+## Snare-Tanner Communication
+It provides a defined format of how Tanner's response should be structured so that snare can parse it easily. This is the new response structure. This also added the functionality to return payload in headers.
+```
+Case 1 (where you need to return the page normally)
+detection = {
+		type : 1
+        }
+Case 2 (inject payload in the page)
+detection = {
+		type : 2,
+payload = {
+		page : ‘/vuln.php’,
+		value : ‘<script>alert(1)</script>’
+		headers : {
+				new_header : ‘new_header_value’
+			     }
+	      }
+        }
+Case 3 (where input cause some error so return related to the type of error produced 
+  e.g if input takes more time than expected then return 50X) 
+detection = {
+		type : 3,
+                payload = {
+		                  status_code : 500/504
+                                 } 
+       }
+
+```
+
+## CRLF Emulator
+It emulates [CRLF vuln](https://www.owasp.org/index.php/CRLF_Injection). The attack is detected using `\r\n` pattern in the input. The parameter which looks suspicious is injected as a header with parameter name as header name and param value as header value. [PR#186](https://github.com/mushorg/tanner/pull/186)
