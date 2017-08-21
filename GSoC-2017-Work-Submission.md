@@ -14,3 +14,17 @@ I'm thinking of implementing padding oracle emulator through cookies but Tanner 
 
 ## LFI Emulator
 Preiously LFI emulator doesn't support proc emulation proc emulation. So to fix it and make LFI emulator more efficient [LFI emulator](https://github.com/mushorg/tanner/pull/158) is reimplemented using docker.
+
+## Tanner API
+It involves improving the functionality of tanner api by adding more methods to it. The following new functionalities were added in the [PR#166](https://github.com/mushorg/tanner/pull/166): 
+1. Get a session info from its `sess-uuid`
+2. Get all the sessions using the filters `ip`, `time-duration`, `user-agent` , `owner-type`, `attack_type`
+3. Get stats of a snare using its `snare-uuid`
+
+## Tanner UI
+It involves building a UI for tanner so that data captured by the honeypot can be shown in a better way. The following pages were developed in [PR#173](https://github.com/mushorg/tanner/pull/173) : 
+1. Page showing list of all snares connected to the Tanner
+2. Page showing stats of a particular snare
+3. Page showing list of session affiliated to a snare with custom filters
+4. Page showing detailed info about a session
+Jinja template along with aiohttp server is used for development. 
