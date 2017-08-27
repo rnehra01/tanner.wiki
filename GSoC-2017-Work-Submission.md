@@ -42,6 +42,7 @@ It involves building a UI for tanner so that data captured by the honeypot can b
 * Page showing stats of a particular snare
 * Page showing list of session affiliated to a snare with custom filters
 * Page showing detailed info about a session
+
 Jinja template along with aiohttp server is used for development.
 1. UI code [PR#173](https://github.com/mushorg/tanner/pull/173)
 2. Docs [PR#178](https://github.com/mushorg/tanner/pull/178)
