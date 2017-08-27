@@ -78,7 +78,8 @@ detection = {
        }
 
 ```
-1. Code [PR#184](https://github.com/mushorg/tanner/pull/184)
+1. Tanner Code [PR#184](https://github.com/mushorg/tanner/pull/184)
+2. Snare code [PR#68](https://github.com/mushorg/snare/pull/68)
 
 ## CRLF Emulator
 It emulates [CRLF vuln](https://www.owasp.org/index.php/CRLF_Injection). The attack is detected using `\r\n` pattern in the input. The parameter which looks suspicious is injected as a header with parameter name as header name and param value as header value.
