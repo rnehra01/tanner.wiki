@@ -48,7 +48,7 @@ Jinja template along with aiohttp server is used for development.
 
 ## PHP Code Injection Emulator
 It emulates PHP code injection vuln. Usually, this type of vuln is found where user input is directly passed to functions like `eval`, `assert`. To mimic the functionality, user input is converted to the following code `<?php eval('$a = user_input'); ?>` and then passed to [phpox](https://github.com/mushorg/phpox) to get php code emulation results.
-1. Code Injection Emulator [PR#183](https://github.com/mushorg/tanner/pull/183)
+1. Code [PR#183](https://github.com/mushorg/tanner/pull/183)
 
 ## Snare-Tanner Communication
 It provides a defined format of how Tanner's response should be structured so that snare can parse it easily. This is the new response structure. This also added the functionality to return payload in headers.
@@ -83,3 +83,11 @@ detection = {
 ## CRLF Emulator
 It emulates [CRLF vuln](https://www.owasp.org/index.php/CRLF_Injection). The attack is detected using `\r\n` pattern in the input. The parameter which looks suspicious is injected as a header with parameter name as header name and param value as header value.
 1. Code [PR#186](https://github.com/mushorg/tanner/pull/186)
+2. Tests [PR#195](https://github.com/mushorg/tanner/pull/195)
+3. Docs [PR#194](https://github.com/mushorg/tanner/pull/194)
+
+## Other
+1. Make emulator set flexible. Now user can select which vulns Tanner will emulate using config file easily. [PR#175](https://github.com/mushorg/tanner/pull/175)
+2. Fix session’s attack type attribute bug [PR#168](https://github.com/mushorg/tanner/pull/168)
+3. The databases (used in SQLI) and dockers (used in LFI and CMD EXEC) remain in the system even after shutdown. It deletes these unwanted things. [PR#171](https://github.com/mushorg/tanner/pull/171)
+4. Add an option in config so that user can specify the size of poolsize used for Redis connection. [PR#176](https://github.com/mushorg/tanner/pull/176)
